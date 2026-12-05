@@ -26,6 +26,7 @@ services:
       - BOREDGAMERTRACKER_HOST=${BOREDGAMERTRACKER_HOST}
       - DND_HOST=${DND_HOST}
       - DND_PC=${DND_PC}
+      - SILLYTAVERN_HOST=${SILLYTAVERN_HOST}
 
     ports:
       # HTTP only for now (LAN). We'll add HTTPS later if/when you want it.

@@ -28,6 +28,14 @@ http://{$DND_HOST} {
 	}
 }
 
+# SillyTavern (served from the gaming PC, the same machine as DND_PC, not a
+# container). flush_interval -1 keeps streamed replies unbuffered.
+http://{$SILLYTAVERN_HOST} {
+	reverse_proxy {$DND_PC}:8000 {
+		flush_interval -1
+	}
+}
+
 # Homepage
 http://{$HOMEPAGE_HOST} {
 	reverse_proxy homepage:3000
