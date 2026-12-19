@@ -26,10 +26,13 @@ services:
       - BOREDGAMERTRACKER_HOST=${BOREDGAMERTRACKER_HOST}
       - DND_HOST=${DND_HOST}
       - DND_PC=${DND_PC}
+      - TALEMATE_HOST=${TALEMATE_HOST}
 
     ports:
       # HTTP only for now (LAN). We'll add HTTPS later if/when you want it.
       - "80:80"
+      # Talemate's websocket: its web page calls <host>:5050 directly.
+      - "5050:5050"
       # Optional: if you later do local HTTPS with Caddy internal CA:
       # - "443:443"
 

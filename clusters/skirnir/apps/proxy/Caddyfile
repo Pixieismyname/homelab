@@ -28,6 +28,17 @@ http://{$DND_HOST} {
 	}
 }
 
+# Talemate (RPG campaigns; served from the gaming PC, same DND_PC address).
+# The web page is on 8082. It then opens a websocket to <host>:5050, so
+# Caddy also listens on 5050 (published in compose.yaml) and passes it on.
+http://{$TALEMATE_HOST} {
+	reverse_proxy {$DND_PC}:8082
+}
+
+http://{$TALEMATE_HOST}:5050 {
+	reverse_proxy {$DND_PC}:5050
+}
+
 # Homepage
 http://{$HOMEPAGE_HOST} {
 	reverse_proxy homepage:3000
